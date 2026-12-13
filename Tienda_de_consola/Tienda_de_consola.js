@@ -68,7 +68,14 @@ for (let i = 0; i < pedidoProductos.length; i++) {
     } else {
         cantidadServida = cantidad;
         console.log("Pedido: " + nombre + " - " + cantidadServida + " unidades servidas");
-    }}
+    }if (cantidadServida > 0) {
+        ticketProductos.push(nombre);
+        ticketCantidades.push(cantidadServida);
+        ticketPrecios.push(precios[posicion]);
+        stock[posicion] = stock[posicion] - cantidadServida;
+    }
+}
+
 
 
 
