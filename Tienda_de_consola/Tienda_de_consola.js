@@ -49,10 +49,26 @@ for (let i = 0; i < productos.length; i++) {
     console.log(productos[i] + " - " + precios[i].toFixed(2) + " € (stock: " + stock[i] + ")");
 }
 
+console.log("=== PROCESANDO PEDIDO ===");
 
+for (let i = 0; i < pedidoProductos.length; i++) {
+    const nombre   = pedidoProductos[i];
+    const cantidad = pedidoCantidades[i];
+    const posicion      = buscarProducto(productos, nombre);
+    let cantidadServida = 0;
 
-
-
+    if (posicion === -1) {
+        console.log("AVISO: " + nombre + " no existe en el catálogo");
+    } else if (stock[posicion] === 0) 
+        {
+            console.log("AVISO: " + nombre + " está agotado");
+    } else if (cantidad > stock[posicion]) {
+        cantidadServida = stock[posicion];
+        console.log("AVISO: " + nombre + " solo se han podido servir " + cantidadServida + " unidades");
+    } else {
+        cantidadServida = cantidad;
+        console.log("Pedido: " + nombre + " - " + cantidadServida + " unidades servidas");
+    }}
 
 
 
