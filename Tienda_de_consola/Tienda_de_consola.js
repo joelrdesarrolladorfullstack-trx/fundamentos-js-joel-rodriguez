@@ -1,0 +1,60 @@
+const productos = ["teclado","raton","monitor","auriculares","webcam"];
+
+const stock = [10,25,3,0,7]
+
+const precios = [45.99,19.90,189.00,59.95,34.50];
+
+const pedidoProductos  = ["raton", "monitor", "auriculares", "teclado", "altavoz"];
+
+const pedidoCantidades = [2, 4, 1, 1, 1];
+
+const ticketProductos  = [];
+
+const ticketCantidades = [];
+
+const ticketPrecios    = [];
+
+function calcularImporteLinea(precio,cantidad){ 
+    return precio * cantidad;
+}
+
+function calcularIVA(precio,porcentajeiva){
+    return precio * (porcentajeiva/100);
+}
+
+function calcularDescuento(precio,descuento){
+    if (precio > 100) {descuento = 10;}
+        else if (precio >= 50){descuento = 5;}
+            else {descuento = 0;}
+    return (precio *(descuento/100))
+}
+
+function calcularEnvio(precio){
+    let envio = 4.95; 
+        if (precio > 50) {envio = 0;}
+            else {envio = 4.95;}
+    return  envio
+}
+
+function buscarProducto(productos,nombre){
+    for(let i = 0; i < productos.length; i++){
+        if(productos[i] === nombre){
+            return i;
+        }
+    }
+    return -1;
+}
+console.log("=== CATÁLOGO ===");
+for (let i = 0; i < productos.length; i++) {
+    console.log(productos[i] + " - " + precios[i].toFixed(2) + " € (stock: " + stock[i] + ")");
+}
+
+
+
+
+
+
+
+
+
+
