@@ -102,3 +102,14 @@ if (envio === 0) {
 
 console.log("Total: " + total.toFixed(2) + " €");
 
+console.log("=== STOCK ACTUALIZADO ===");
+for (let i = 0; i < productos.length; i++) {
+    console.log(productos[i] + ": " + stock[i]);
+}
+const agotados = [];
+for (let i = 0; i < stock.length; i++) {
+    if (stock[i] === 0) {
+        agotados.push(productos[i]);
+    }
+}
+console.log("Agotados: " + agotados.join(", "));
