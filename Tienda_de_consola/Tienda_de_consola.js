@@ -75,7 +75,14 @@ for (let i = 0; i < pedidoProductos.length; i++) {
         stock[posicion] = stock[posicion] - cantidadServida;
     }
 }
+console.log("=== TICKET ===");
+let subtotal = 0;
 
+for (let i = 0; i < ticketCantidades.length; i++) {
+    const importe = calcularImporteLinea(ticketPrecios[i], ticketCantidades[i]);
+    subtotal = subtotal + importe;
+    console.log(ticketCantidades[i] + " x " + ticketProductos[i] + " (" + ticketPrecios[i].toFixed(2) + " €) = " + importe.toFixed(2) + " €");
+}
 
 
 
