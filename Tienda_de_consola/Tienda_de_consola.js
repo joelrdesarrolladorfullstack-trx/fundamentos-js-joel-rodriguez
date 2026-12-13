@@ -83,8 +83,22 @@ for (let i = 0; i < ticketCantidades.length; i++) {
     subtotal = subtotal + importe;
     console.log(ticketCantidades[i] + " x " + ticketProductos[i] + " (" + ticketPrecios[i].toFixed(2) + " €) = " + importe.toFixed(2) + " €");
 }
+const descuento     = calcularDescuento(subtotal);
+const baseImponible = subtotal - descuento;
+const iva           = calcularIVA(baseImponible, 21);
+const envio         = calcularEnvio(baseImponible);
+const total         = baseImponible + iva + envio;
 
+console.log("Subtotal: " + subtotal.toFixed(2) + " €");
+console.log("Descuento: -" + descuento.toFixed(2) + " €");
+console.log("Base imponible: " + baseImponible.toFixed(2) + " €");
+console.log("IVA (21%): " + iva.toFixed(2) + " €");
 
+if (envio === 0) {
+    console.log("Envio: Gratis");
+} else {
+    console.log("Envio: " + envio.toFixed(2) + " €");
+}
 
-
+console.log("Total: " + total.toFixed(2) + " €");
 
